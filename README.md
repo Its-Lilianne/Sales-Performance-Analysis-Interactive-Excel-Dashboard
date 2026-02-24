@@ -10,7 +10,7 @@ The final solution leverages Excel Tables, calculated fields, PivotTables, slice
 
 ---
 
-![image alt]()
+![image alt](https://github.com/Its-Lilianne/Sales-Performance-Analysis-Interactive-Excel-Dashboard/blob/dcc32f98afd11d49adf9be3ae089785f6e04e6f7/EXCEL%20CAPSTONE%20PROJECT%20DASHBOARD-----%20LILIAN%20AJAH.png)
 
 
 ## 🎯 Business Objectives
@@ -18,7 +18,6 @@ The final solution leverages Excel Tables, calculated fields, PivotTables, slice
 Organizations require clear visibility into performance drivers across products, regions, sales teams, and time periods.
 
 This dashboard was built to answer the following strategic questions:
-
 * What are the total Revenue, COGS, and Profit?
 * Which products generate the highest profitability?
 * Which sales representatives contribute most to revenue?
@@ -26,7 +25,7 @@ This dashboard was built to answer the following strategic questions:
 * Are there identifiable monthly trends or seasonal performance drops?
 * How does performance change when filtered by Region or Product Category?
 
----
+
 
 ## 🗂️ Dataset Overview
 
@@ -46,7 +45,7 @@ The dataset consists of transactional sales records with the following attribute
 
 Each row represents a single transaction.
 
----
+
 
 ## 🧹 Data Preparation & Transformation
 ### Step 1: Convert Data to Excel Table
@@ -117,162 +116,139 @@ Excel formula:
 ```
 This ensures proper grouping inside PivotTables for trend analysis.
 
----
 
-## 🧠 Business Assumptions & Analytical Decisions
 
-### Why the Dataset Was Challenged
+## 📊 KPI Development
 
-Initial analysis showed **negative total profit**, which is unrealistic for a functioning retail business. This prompted a reassessment of the data structure.
+Four key performance indicators were created using PivotTables:
+* Total Revenue
+* Total COGS
+* Total Profit
+* Total Customers (count of transactions)
 
-### Key Assumption Introduced
+Each KPI was built in a backend sheet and connected to slicers for dynamic filtering.
 
-* `SalesAmount` represents **unit selling price**, not total revenue
-* Revenue should therefore be calculated as:
+To improve executive readability, values were formatted using auto-scaling (K, M, B) formatting.
 
-  > Quantity × SalesAmount
-
-This assumption was applied consistently and clearly documented, resulting in more realistic financial outcomes.
-
----
-
-## 📐 DAX Measures (Adjusted Business Logic)
-
-**Total Revenue**
-
+Example formatting:
 ```
-Total Revenue =
-SUMX(Sales, Sales[Quantity] * Sales[SalesAmount])
-```
-
-**Total Cost**
-
-```
-Total Cost =
-SUMX(Sales, Sales[Quantity] * Sales[UnitCost])
-```
-
-**Total Profit**
-
-```
-Total Profit =
-[Total Revenue] - [Total Cost]
-```
-
-**Total Customer**
-
-```
-Total Customer =
-DISTINCTCOUNT(Customers[CustomerID])
-```
-
-**Total Sales**
-
-```
-Total Sales =
-COUNTROWS(Sales)
+$2.33B instead of $2,328,370,000
 ```
 
 
-**Profit Margin %**
+## 📈 Pivot Analysis & Visualizations
+1️⃣ Product by Profit
 
-```
-Profit Margin % =
-DIVIDE([Total Profit], [Total Revenue])
-```
+Purpose: Identify the most profitable product.
 
----
+Configuration:
 
-## 📈 KPI Summary (Adjusted View)
+* Rows → Product
+* Values → Sum of Profit
+* Sorted Largest to Smallest
 
-* **Total Revenue:** ₦3.1M
-* **Total Cost:** ₦2.2M
-* **Total Profit:** ₦932K
-* **Total Customer:** 250
-* **Total Sales:** 5200
-* **Profit Margin:** 30%
+Insight: Highlights the top-performing products that contribute most to overall profitability.
 
-This adjusted view provides a more accurate representation of operational performance.
+2️⃣ Sales Rep by Revenue
 
----
+Purpose: Identify top revenue-generating sales representatives.
 
-## 📊 Dashboard Design & Visuals
+Configuration:
 
-The dashboard was designed using a **minimal, executive-friendly theme**, focusing on clarity and interaction.
+* Rows → Sales Rep
+* Values → Sum of Revenue
+* Sorted Largest to Smallest
 
-### Key Visuals
+Insight: Shows individual performance and contribution to total revenue.
 
-* Brand by Profit (Most profitable products)
-* Color by Total Purchase (Best-selling color)
-* Monthly Customer Count (Performance gaps)
-* Income Level by Profit (Customer value segmentation)
-* Revenue KPIs (Cards)
+3️⃣ City by COGS
 
-### Interactivity
+Purpose: Identify cities with the highest operational cost.
 
-* **Slicers:** Region, Gender
-* **Insight Pop-up Panel:** Executive narrative accessible via button
-* **Recommendations Pop-up:** Action-oriented summary
+Configuration:
 
-Limited time coverage was handled by:
+* Rows → City
+* Values → Sum of COGS
 
-* Avoiding misleading trend lines
-* Using categorical comparisons instead of forecasts
-* Explicitly stating time constraints in insights
+Insight: Helps monitor cost concentration across locations.
 
----
+4️⃣ Monthly Customer Trend
 
-## 🧩 UX & Storytelling Features
+Purpose: Identify the worst-performing month.
 
-* Toggleable **Insights** and **Recommendations** panels
-* Clear separation between metrics and interpretation
-* Consulting-style executive narratives
-* Transparent communication of assumptions
+Configuration:
 
----
+* Rows → Month
+* Values → Count of Customer Type
+* Line Chart used for trend analysis
 
-## 📌 Key Executive Insight (Adjusted View)
-
-After applying commercially realistic pricing and cost assumptions, the business generated ₦3.1M in total revenue against a ₦2.2M cost base, delivering an adjusted profit of ₦932K and a 30% margin. This indicates a structurally healthy operating model with effective cost control and strong value capture from sales activities.
-
----
-
-## 🎯 Recommendations
-
-Management should prioritize scaling high-margin product segments, reinforce cost discipline, and leverage regional and customer insights to optimize pricing strategies. With a demonstrated 30% margin under realistic assumptions, the business is well-positioned for targeted growth initiatives.
-
----
-
-## 🚀 Tools & Skills Demonstrated
-
-* Power BI (Data Modelling, DAX, Visualization)
-* Business-focused data validation
-* Analytical storytelling
-* Dashboard UX design
-* Critical thinking & assumption management
-
----
-
-## 📁 Repository Structure
-
-```
-📦 PowerBI-Sales-Dashboard
- ┣ 📂 Data
- ┣ 📂 DAX
- ┣ 📂 Dashboard
- ┣ 📄 README.md
-```
+Insight: Reveals seasonality and customer engagement patterns.
 
 
----
+
+## 🎛 Interactive Dashboard Features
+Slicers Added:
+
+* Region
+* Category
+
+All PivotTables were connected to slicers using “Report Connections” to ensure full dashboard interactivity.
+
+This allows stakeholders to:
+
+* Filter performance by region
+* Filter by product category
+* View real-time KPI changes
+
+## 🎨 Dashboard Design Principles Applied
+
+* Executive-style KPI cards
+* Clean layout with logical visual grouping
+* Proper sorting for storytelling (largest to smallest)
+* Reduced clutter (minimal gridlines and chart borders)
+* Clear labelling and consistent formatting
+
+The layout was structured to present:
+
+Top Section → High-Level KPIs
+Middle Section → Performance Breakdown
+Bottom Section → Trend Analysis
+
+## 📌 Key Insights
+
+* A small number of products drive a large portion of total profit.
+* Revenue contribution varies significantly among sales representatives.
+* Certain cities have disproportionately high COGS.
+* Monthly customer trends reveal performance fluctuations across periods.
+* Regional and category filters significantly change performance patterns.
+
+## 🛠 Tools & Skills Demonstrated
+
+* Microsoft Excel
+* Data Cleaning & Structuring
+* Calculated Columns
+* PivotTables & PivotCharts
+* Slicers & Dashboard Interactivity
+* KPI Design
+* Business Performance Analysis
+* Data Storytelling
+
+## 🚀 Future Improvements
+
+* Add Profit Margin KPI
+* Include Year-to-Date (YTD) metrics
+* Add variance vs previous month
+* Rebuild dashboard in Power BI
+* Automate transformation using Power Query
+
 
 ## 🏁 Final Note
 
-This project reflects not just technical execution, but **analytical judgment** — a core skill for real-world data analysts. Rather than accepting flawed data at face value, the analysis challenges assumptions, documents decisions, and delivers insights aligned with business reality.
+This project reflects my approach to combining structured analysis with business storytelling to drive data-informed decisions.
 
----
 
-## 👤 Author
+### 👩🏽‍💻 About Me
 
 **Lilian Arnold-Addo**
-*Data Analyst | Power BI | Data Storytelling*
+
+I am a Junior Data Analyst with a background in Computer Science and experience in administration and data analysis. I am currently strengthening my skills in Excel, Power BI, SQL, and Python to transition into a full-time data analytics role.
