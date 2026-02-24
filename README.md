@@ -8,7 +8,7 @@ The objective was to design a structured analytical workflow — from raw data t
 
 The final solution leverages Excel Tables, calculated fields, PivotTables, slicers, and KPI architecture to simulate a real-world business intelligence reporting environment.
 
----
+
 
 ![image alt](https://github.com/Its-Lilianne/Sales-Performance-Analysis-Interactive-Excel-Dashboard/blob/dcc32f98afd11d49adf9be3ae089785f6e04e6f7/EXCEL%20CAPSTONE%20PROJECT%20DASHBOARD-----%20LILIAN%20AJAH.png)
 
